@@ -37,9 +37,8 @@ public class JavaVersionChecker {
         if (pom.exists()) {
             doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(pom);
         } else {
-            // fallback: pom bundled in the jar; replace groupId/artifactId with the values from your pom.xml
-            try (InputStream is = getClass().getClassLoader()
-                    .getResourceAsStream("META-INF/maven/com.citizen/application-service/pom.xml")) {
+            // pom.xml copied into the jar's classpath root by the pom <resources> config
+            try (InputStream is = getClass().getClassLoader().getResourceAsStream("pom.xml")) {
                 if (is == null) throw new IllegalStateException("pom.xml not found");
                 doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(is);
             }
